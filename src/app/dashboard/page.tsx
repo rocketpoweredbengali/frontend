@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Salad, HeartPulse, MessageCircle, Calendar } from 'lucide-react';
-import { useUser } from '@clerk/nextjs';
 
 const CycleWidget = () => (
   <Card className="shadow-md flex flex-col items-center justify-center text-center p-8 aspect-square relative overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
@@ -63,13 +62,11 @@ const QuickAccessGrid = () => (
 )
 
 export default function DashboardPage() {
-  const { user } = useUser();
-  
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">
-          Good Morning, {user?.firstName || 'Ananya'}!
+          Good Morning, Ananya!
         </h1>
       </div>
 

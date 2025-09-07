@@ -2,15 +2,25 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/logo';
 import { cn } from '@/lib/utils';
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false); // Placeholder state
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,17 +53,41 @@ const Header = () => {
           ))}
         </nav>
         <div className="hidden items-center gap-4 md:flex">
-          <SignedOut>
-            <SignInButton>
-              <Button variant="ghost">Log In</Button>
-            </SignInButton>
-            <Button asChild className="shadow-md transition-transform hover:scale-105">
-              <Link href="/signup">Sign Up Free</Link>
-            </Button>
-          </SignedOut>
-          <SignedIn>
-            <UserButton afterSignOutUrl="/" />
-          </SignedIn>
+          {!isLoggedIn ? (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Log In</Link>
+              </Button>
+              <Button asChild className="shadow-md transition-transform hover:scale-105">
+                <Link href="/signup">Sign Up Free</Link>
+              </Button>
+            </>
+          ) : (
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src="/placeholder-user.jpg" alt="@user" />
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">Ananya</p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      ananya@example.com
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => setIsLoggedIn(false)}>
+                  Log out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
         <div className="md:hidden">
           <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -70,17 +104,18 @@ const Header = () => {
               </Link>
             ))}
             <div className="flex flex-col gap-4 w-full px-8 pt-4">
-              <SignedOut>
-                <SignInButton>
-                  <Button variant="outline" className="w-full">Log In</Button>
-                </SignInButton>
-                <Button asChild className="w-full shadow-md">
-                  <Link href="/signup">Sign Up Free</Link>
-                </Button>
-              </SignedOut>
-               <SignedIn>
-                  <UserButton afterSignOutUrl="/" />
-              </SignedIn>
+              {!isLoggedIn ? (
+                <>
+                  <Button variant="outline" className="w-full" asChild>
+                    <Link href="/login">Log In</Link>
+                  </Button>
+                  <Button asChild className="w-full shadow-md">
+                    <Link href="/signup">Sign Up Free</Link>
+                  </Button>
+                </>
+              ) : (
+                <Button onClick={() => setIsLoggedIn(false)} className="w-full">Log Out</Button>
+              )}
             </div>
           </nav>
         </div>

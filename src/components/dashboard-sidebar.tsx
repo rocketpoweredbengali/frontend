@@ -22,7 +22,6 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from '@/components/ui/sidebar';
-import { useUser } from '@clerk/nextjs';
 import Logo from '@/components/logo';
 
 const pcosUser = true; // This would come from user data
@@ -45,7 +44,6 @@ const pcosNav = [
 
 export default function DashboardSidebar() {
   const pathname = usePathname();
-  const { user } = useUser();
 
   return (
     <Sidebar>
@@ -106,7 +104,7 @@ export default function DashboardSidebar() {
       <SidebarFooter>
         <div className="flex items-center gap-3 p-2 rounded-lg bg-secondary">
           <div className="overflow-hidden">
-            <p className="font-semibold truncate">{user?.fullName || 'User'}</p>
+            <p className="font-semibold truncate">Ananya</p>
             <p className="text-xs text-muted-foreground truncate">Premium User</p>
           </div>
         </div>
