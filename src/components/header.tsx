@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/logo';
 import { cn } from '@/lib/utils';
+import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,13 +42,18 @@ const Header = () => {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" asChild>
-            <Link href="/login">Log In</Link>
-          </Button>
-          <Button asChild className="shadow-md transition-transform hover:scale-105">
-            <Link href="/signup">Sign Up Free</Link>
-          </Button>
+        <div className="hidden items-center gap-4 md:flex">
+          <SignedOut>
+            <SignInButton>
+              <Button variant="ghost">Log In</Button>
+            </SignInButton>
+            <Button asChild className="shadow-md transition-transform hover:scale-105">
+              <Link href="/signup">Sign Up Free</Link>
+            </Button>
+          </SignedOut>
+          <SignedIn>
+            <UserButton afterSignOutUrl="/" />
+          </SignedIn>
         </div>
         <div className="md:hidden">
           <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -64,12 +70,17 @@ const Header = () => {
               </Link>
             ))}
             <div className="flex flex-col gap-4 w-full px-8 pt-4">
-              <Button variant="outline" asChild className="w-full">
-                <Link href="/login">Log In</Link>
-              </Button>
-              <Button asChild className="w-full shadow-md">
-                <Link href="/signup">Sign Up Free</Link>
-              </Button>
+              <SignedOut>
+                <SignInButton>
+                  <Button variant="outline" className="w-full">Log In</Button>
+                </SignInButton>
+                <Button asChild className="w-full shadow-md">
+                  <Link href="/signup">Sign Up Free</Link>
+                </Button>
+              </SignedOut>
+               <SignedIn>
+                  <UserButton afterSignOutUrl="/" />
+              </SignedIn>
             </div>
           </nav>
         </div>
